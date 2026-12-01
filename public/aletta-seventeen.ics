@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aletta Sweet Seventeen//Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aletta-sweet-seventeen-20261218@invitation.local
+DTSTAMP:20261201T000000Z
+DTSTART:20261218T100000Z
+DTEND:20261218T130000Z
+SUMMARY:Aletta Freola Taglia's Sweet Seventeen
+LOCATION:Djati Seruni Cafe
+DESCRIPTION:An evening of sweet memories. Dress code: pastel colors only.
+ \nStrictly no dark colors.\n5:00 PM - 8:00 PM WIB (UTC+7).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Aletta's Sweet Seventeen starts in two hours!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
