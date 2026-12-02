@@ -62,7 +62,7 @@ export function Invitation() {
   }
 
   return <div className="invitation-shell">
-    <audio ref={audio} src="/audio/pastel-reverie.wav" loop preload="none" onError={() => { setPlaying(false); setMusicError(true); }} aria-hidden="true"/>
+    <audio ref={audio} src="/audio/ABBA%20-%20Dancing%20Queen%20(Official%20Music%20Video).mp3" loop preload="none" onError={() => { setPlaying(false); setMusicError(true); }} aria-hidden="true"/>
     <AnimatePresence>{!opened && <Envelope guest={guest} onOpening={startMusic} onOpen={openInvitation}/>}</AnimatePresence>
     {opened && <>
       <CelebrationEffects/>

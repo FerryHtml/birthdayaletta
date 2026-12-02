@@ -20,7 +20,7 @@ The separate `/links` utility contains all 47 guests in seven groups, search and
 - `src/lib/rsvp-store.ts`: typed RSVP storage adapter. Replace `list` and `save` with API/database calls for shared, cross-device responses. Update the related component to await them and replace the device-local confirmation copy.
 - `src/app/globals.css`: palette, gingham, stripe patterns, paper details, and responsive layout.
 - `public/aletta-seventeen.ics`: downloadable calendar event; update it alongside event configuration.
-- `public/audio/pastel-reverie.wav`: original looping instrumental. Regenerate with `node scripts/generate-music.mjs`, or replace the file with your own audio and adjust its source in `invitation.tsx`.
+- `public/audio/ABBA - Dancing Queen (Official Music Video).mp3`: user-provided background music, played on invitation opening and looped. Update the audio source in `src/components/invitation.tsx` to change tracks. The previous original instrumental remains at `public/audio/pastel-reverie.wav` and can be regenerated with `node scripts/generate-music.mjs`.
 
 ## RSVP behavior
 
