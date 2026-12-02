@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, ChevronDown, Clock3, Download, Heart, Mail, MapPin, Music2, Navigation, PartyPopper, Shirt, Sparkles, Volume2, VolumeX } from "lucide-react";
-import { EVENT, calendarUrl, normalizeGuest } from "@/lib/event";
+import { DRESS_CODE_COLORS, DRESS_CODE_NOTE, EVENT, calendarUrl, normalizeGuest } from "@/lib/event";
 import { Envelope } from "./envelope";
 import { Bow, Divider, Sparkle } from "./decorations";
 import { Countdown } from "./countdown";
@@ -15,8 +15,6 @@ import { BirthdayWish } from "./birthday-wish";
 import { CelebrationEffects } from "./celebration-effects";
 import { FloralGarland } from "./florals";
 import { useReducedMotionPreference } from "@/lib/use-reduced-motion";
-
-const colors = [{ name: "Blush Pink", color: "#f5b1c3" }, { name: "Butter Yellow", color: "#f7e396" }, { name: "Baby Blue", color: "#bed9ed" }, { name: "Lilac", color: "#d7c6ed" }, { name: "Mint", color: "#c2dfca" }, { name: "Cream", color: "#fff5df" }];
 
 export function Invitation() {
   const params = useSearchParams();
@@ -94,7 +92,7 @@ export function Invitation() {
           <div className="venue-preview"><div className="map-placeholder" aria-hidden="true"><MapPin size={31}/><span>Djati Seruni Cafe</span><small>A sweet little destination</small></div><iframe title="Map preview of Djati Seruni Cafe" src="https://maps.google.com/maps?cid=14715172688872596174&hl=en&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><a href={EVENT.maps} target="_blank" rel="noopener noreferrer"><MapPin size={15}/><span>Meet me at Djati Seruni Cafe</span></a></div>
         </Reveal>
         <RundownSection/>
-        <Reveal className="dress-section section-pad" id="dress-code"><div className="dress-icon"><Shirt size={27}/></div><p className="eyebrow">A little note on what to wear</p><h2>Pretty in <span className="script">pastels.</span></h2><p className="dress-theme">Pastel Colors Only</p><p className="section-intro">Wear your favorite light pastel shade.<br/>Any soft, cheerful color is welcome.</p><div className="swatch-grid">{colors.map(color => <div key={color.name}><span className="color-swatch" style={{ backgroundColor: color.color }}/><span>{color.name}</span></div>)}</div><div className="dress-warning"><span><Shirt size={15}/>Strictly No Dark Colors</span><p>All light pastel shades are welcome, not just pink! Please avoid black, navy, and all other dark colors. Let&apos;s keep the evening bright and cheerful.</p></div><Sparkle className="dress-sparkle"/></Reveal>
+        <Reveal className="dress-section section-pad" id="dress-code"><div className="dress-icon"><Shirt size={27}/></div><p className="eyebrow">A little note on what to wear</p><h2>Pretty in <span className="script">pastels.</span></h2><p className="dress-theme">Choose one</p><p className="section-intro">Please choose one pastel color<br/>from the palette below.</p><div className="swatch-grid">{DRESS_CODE_COLORS.map(color => <div key={color.name}><span className="color-swatch" style={{ backgroundColor: color.color }} aria-hidden="true"/><span>{color.name}</span></div>)}</div><div className="dress-warning"><span><Shirt size={15}/>No Pink or Dark Colors</span><p>{DRESS_CODE_NOTE}</p></div><Sparkle className="dress-sparkle"/></Reveal>
         <BirthdayWish/>
         <RsvpSection guest={guest}/>
         <footer className="invitation-footer stripes"><Bow/><p className="eyebrow">The best memories have you in them</p><h2 className="script">See you, sweet soul.</h2><p>With love and a little sparkle,</p><p className="footer-name">Alleta</p><Divider/><span className="footer-date">DECEMBER 18, 2026 · SWEET SEVENTEEN</span><a className="back-top" href="#top">Back to the sweet beginning</a></footer>

@@ -89,7 +89,7 @@ test("countdown uses UTC+7, clamps after event, and event links are correct", as
   expect(calendar.searchParams.get("dates")).toBe("20261218T100000Z/20261218T130000Z");
   const ics = await page.request.get("/aletta-seventeen.ics");
   expect(await ics.text()).toContain("DTSTART:20261218T100000Z");
-  await expect(page.getByText("Strictly No Dark Colors", { exact: true })).toBeVisible();
+  await expect(page.getByText("No Pink or Dark Colors", { exact: true })).toBeVisible();
   expect(await page.getByRole("navigation").getByRole("link", { name: /studio|links/i }).count()).toBe(0);
 });
 
@@ -106,7 +106,7 @@ test("all 47 guest links, filters, special characters, copy, WhatsApp template",
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${new URL(page.url()).origin}/?to=Mami%20%26%20Yefta`);
   const whatsapp = new URL(await family.getByRole("link", { name: "Share via WhatsApp" }).getAttribute("href") || "");
   expect(whatsapp.searchParams.get("text")).toContain("Dear Mami & Yefta,");
-  expect(whatsapp.searchParams.get("text")).toContain("Strictly no dark colors.");
+  expect(whatsapp.searchParams.get("text")).toContain("Please avoid pink and all dark shades, including black, navy, and other deep colors.");
   expect(whatsapp.searchParams.get("text")).toContain("/?to=Mami%20%26%20Yefta");
   await page.getByRole("button", { name: "All Guests", exact: true }).click();
   await page.getByRole("textbox", { name: "Search guests" }).fill("Nichelle");

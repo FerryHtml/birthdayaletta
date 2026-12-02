@@ -1,3 +1,17 @@
+export const DRESS_CODE_NOTE = "Please avoid pink and all dark shades, including black, navy, and other deep colors.";
+
+export const DRESS_CODE_COLORS = [
+  { name: "Peach", color: "#FFD6A5" },
+  { name: "Lilac", color: "#E6D6F7" },
+  { name: "Sage", color: "#D6EAD4" },
+  { name: "Lemon", color: "#FEF3B0" },
+  { name: "Mauve", color: "#E6D6E7" },
+  { name: "Coral", color: "#FFC1B6" },
+  { name: "Aqua", color: "#D0F0ED" },
+  { name: "Sand", color: "#EAD8B0" },
+  { name: "Sky", color: "#DCE6F7" },
+];
+
 export const EVENT = {
   name: "Alleta Freola Taglia",
   title: "Alleta Freola Taglia's Sweet Seventeen",
@@ -21,7 +35,7 @@ export const calendarUrl = `https://calendar.google.com/calendar/render?${new UR
   action: "TEMPLATE",
   text: EVENT.title,
   dates: "20261218T100000Z/20261218T130000Z",
-  details: "An evening of sweet memories. Dress code: pastel colors only. Strictly no dark colors.",
+  details: `An evening of sweet memories. Dress code: choose one pastel color from the invitation palette. ${DRESS_CODE_NOTE}`,
   location: EVENT.venue,
   ctz: "Asia/Jakarta",
 })}`;

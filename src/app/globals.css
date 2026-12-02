@@ -164,7 +164,7 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .color-swatch { display: block; width: 52px; height: 52px; border-radius: 50%; border: 4px solid #fff9fb; outline: 1px solid #ceb2b553; box-shadow: 0 3px 5px #6d3e5210; }
 .swatch-grid>div>span:last-child { font-size: .7rem; color: #785362; }
 .dress-warning { background: #fcf5d8ed; border: 1px dashed var(--gold); padding: 18px 17px; border-radius: 5px; }
-.dress-warning>span { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: .7rem; font-weight: 700; background: #f9d7e2; color: #8e3454; padding: 8px 10px; border-radius: 4px; }
+.dress-warning>span { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: .7rem; font-weight: 700; background: var(--sage-soft); color: var(--sage-ink); padding: 8px 10px; border-radius: 4px; }
 .dress-warning p { font-size: .8rem; line-height: 1.8; margin-top: 12px; color: #79525f; }
 .dress-sparkle { position: absolute; top: 42px; right: 38px; width: 19px; }
 
