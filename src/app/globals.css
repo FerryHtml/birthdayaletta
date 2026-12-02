@@ -97,7 +97,7 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .hero-content { position: relative; z-index: 2; text-align: center; }
 .hero-content>.eyebrow { font-size: .65rem; margin-top: -1px; color: #835064; }
 .hero-title { position: relative; margin: 18px auto 20px; }
-.hero-firstname { font-size: 5.8rem; line-height: 1; color: #bf506f; display: block; margin-bottom: -8px; }
+.hero-firstname { font-family: var(--font-name), cursive; font-size: 5.8rem; line-height: 1; letter-spacing: 0; font-kerning: normal; color: #bf506f; display: block; margin-bottom: -8px; }
 .hero-title h1 { font-size: 1.65rem; line-height: 1.2; letter-spacing: -.01em; }
 .hero-title h1>.hero-birthday { font-size: 1.15rem; font-family: var(--font-quicksand), sans-serif; text-transform: uppercase; font-weight: 600; letter-spacing: .22em; display: inline-block; margin-top: 14px; }
 .seventeen { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-family: var(--font-serif), serif; font-weight: 500; font-size: 10.5rem; line-height: 1.1; color: #b4486b; letter-spacing: -.08em; padding-right: 8px; text-shadow: 2px 2px 0 #fff8f2; }
@@ -154,7 +154,7 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .map-placeholder>small { font-size: .7rem; }
 .venue-preview iframe { position: relative; z-index: 1; border: 0; width: 100%; height: 100%; filter: saturate(.6); }
 .venue-preview>a { position: absolute; z-index: 2; bottom: 10px; left: 10px; right: 10px; background: #fff9fbf2; border: 1px solid #f0dce4; display: flex; gap: 8px; padding: 10px; justify-content: center; align-items: center; border-radius: 4px; font-size: .7rem; color: #7b495d; box-shadow: 0 3px 12px #7c465219; }
-.dress-section { position: relative; border-top: 1px solid var(--sage-border); border-bottom: 1px solid #e1d59b; }
+.dress-section { position: relative; background: linear-gradient(135deg, #fff5df 0%, #edf5fc 35%, #f2ebfa 65%, #edf6ef 100%); border-top: 1px solid var(--sage-border); border-bottom: 1px solid #e1d59b; }
 .dress-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--sage-soft); border: 1px solid var(--sage-border); display: grid; place-items: center; margin: 0 auto 17px; color: var(--sage-ink); }
 .dress-section>.eyebrow { font-size: .6rem; color: #906039; margin-bottom: 10px; }
 .dress-theme { display: inline-block; font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; margin-top: 20px; border-bottom: 1px solid var(--sage); padding-bottom: 6px; color: var(--sage-ink); }
