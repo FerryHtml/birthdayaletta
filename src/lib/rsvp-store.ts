@@ -5,37 +5,24 @@ export type Rsvp = {
   guests: number;
   message: string;
   createdAt: string;
+  updatedAt: string;
 };
 
-const STORAGE_KEY = "aletta-rsvp-v1";
-export const RSVP_CHANGED = "aletta-rsvp-changed";
+export type RsvpInput = Pick<Rsvp, "name" | "attendance" | "message">;
 
-function validRecord(value: unknown): value is Rsvp {
-  if (!value || typeof value !== "object") return false;
-  const row = value as Record<string, unknown>;
-  return typeof row.id === "string" && typeof row.name === "string" && row.name.length <= 100
-    && (row.attendance === "accepts" || row.attendance === "declines")
-    && typeof row.guests === "number" && Number.isInteger(row.guests) && row.guests >= 0 && row.guests <= 10
-    && typeof row.message === "string" && row.message.length <= 600
-    && typeof row.createdAt === "string" && !Number.isNaN(Date.parse(row.createdAt));
-}
-
-// Replace this adapter with API requests to share responses across devices.
-// Local storage intentionally keeps responses on the current browser only.
 export const rsvpStore = {
-  list(): Rsvp[] {
-    try {
-      const rows: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(rows) ? rows.filter(validRecord) : [];
-    } catch { return []; }
+  async list(signal?: AbortSignal): Promise<Rsvp[]> {
+    const response = await fetch("/api/rsvps", { cache: "no-store", signal });
+    if (!response.ok) throw new Error("Responses could not be loaded. Please try again shortly.");
+    const data = await response.json();
+    return data.records;
   },
-  save(input: Omit<Rsvp, "id" | "createdAt">): { record: Rsvp; persisted: boolean } {
-    const id = globalThis.crypto?.randomUUID?.() ?? `rsvp-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const record: Rsvp = { ...input, guests: input.attendance === "accepts" ? 1 : 0, id, createdAt: new Date().toISOString() };
-    let persisted = true;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([record, ...this.list()].slice(0, 200))); }
-    catch { persisted = false; }
-    window.dispatchEvent(new CustomEvent<Rsvp>(RSVP_CHANGED, { detail: record }));
-    return { record, persisted };
+  async save(input: RsvpInput): Promise<Rsvp> {
+    const response = await fetch("/api/rsvps", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Your RSVP could not be sent. Please try again shortly.");
+    return data.record;
   },
 };

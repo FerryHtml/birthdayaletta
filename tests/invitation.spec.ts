@@ -1,4 +1,25 @@
 import { test, expect, type Page } from "@playwright/test";
+import type { Rsvp } from "../src/lib/rsvp-store";
+
+// UI tests use an isolated API; the Neon integration has its own test file.
+test.beforeEach(async ({ page }) => {
+  let records: Rsvp[] = [];
+  await page.route("**/api/rsvps", async route => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({ json: { records } });
+      return;
+    }
+    const input = route.request().postDataJSON();
+    const existing = records.find(record => record.name.toLowerCase() === input.name.toLowerCase());
+    const record: Rsvp = {
+      ...input, id: existing?.id || `test-${records.length + 1}`,
+      guests: input.attendance === "accepts" ? 1 : 0,
+      createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(),
+    };
+    records = [record, ...records.filter(row => row.id !== record.id)];
+    await route.fulfill({ json: { record } });
+  });
+});
 
 async function openInvitation(page: Page, name = "Mami & Yefta") {
   await page.goto(`/?to=${encodeURIComponent(name)}`);
@@ -49,7 +70,7 @@ test("RSVP acceptance reserves one seat and wish survives reload", async ({ page
   await page.getByRole("button", { name: "Send My RSVP" }).click();
   await expect(page.getByRole("button", { name: "RSVP Saved" })).toBeDisabled();
   await expect(page.locator(".wish-wall")).toContainText("May all your dreams bloom.");
-  const records = await page.evaluate(() => JSON.parse(localStorage.getItem("aletta-rsvp-v1") || "[]"));
+  const { records } = await page.evaluate(async () => (await fetch("/api/rsvps")).json());
   expect(records).toMatchObject([{ name: "Eugeneo", attendance: "accepts", guests: 1 }]);
   await page.reload();
   await page.getByRole("button", { name: "Open Invitation" }).click();
@@ -57,22 +78,64 @@ test("RSVP acceptance reserves one seat and wish survives reload", async ({ page
   await expect(page.locator(".wish-wall article")).toHaveCount(1);
 });
 
-test("declining stores zero guests and optional blank wish stays off wall", async ({ page }) => {
+test("declining stores zero guests and appears on the public wall without a wish", async ({ page }) => {
   await openInvitation(page, "Angel");
   await page.getByLabel("Regretfully Declines").check();
   await expect(page.getByLabel("Number of guests")).toHaveCount(0);
   await page.getByRole("button", { name: "Send My RSVP" }).click();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("aletta-rsvp-v1") || "[]")[0].guests)).toBe(0);
-  await expect(page.locator(".empty-wish")).toBeVisible();
+  await expect(page.getByRole("button", { name: "RSVP Saved" })).toBeDisabled();
+  const { records } = await page.evaluate(async () => (await fetch("/api/rsvps")).json());
+  expect(records[0].guests).toBe(0);
+  await expect(page.locator(".wish-wall article")).toContainText("Angel");
+  await expect(page.locator(".wish-attendance")).toHaveText("Unable to attend");
+  await expect(page.locator(".empty-wish")).toHaveCount(0);
 });
 
-test("unavailable browser storage keeps current wish and explains persistence", async ({ page }) => {
+test("RSVP works when browser storage is unavailable", async ({ page }) => {
   await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error("Storage blocked"); }; });
   await openInvitation(page);
   await page.getByRole("textbox", { name: "A birthday wish" }).fill("Sending you birthday love!");
   await page.getByRole("button", { name: "Send My RSVP" }).click();
-  await expect(page.locator(".form-status")).toContainText("Browser storage is unavailable");
+  await expect(page.locator(".form-status")).toContainText("Your RSVP has been sent");
   await expect(page.locator(".wish-wall")).toContainText("Sending you birthday love!");
+});
+
+test("a failed save preserves input and can be retried without a false success", async ({ page }) => {
+  let fail = true;
+  await page.route("**/api/rsvps", async route => {
+    if (route.request().method() === "POST" && fail) {
+      fail = false;
+      await route.fulfill({ status: 503, json: { error: "Your RSVP could not be sent. Please try again shortly." } });
+    } else await route.fallback();
+  });
+  await openInvitation(page, "Laura");
+  await page.getByRole("textbox", { name: "A birthday wish" }).fill("Keep this lovely wish.");
+  await page.getByRole("button", { name: "Send My RSVP" }).click();
+  await expect(page.locator(".form-status")).toContainText("Your RSVP could not be sent");
+  await expect(page.getByRole("textbox", { name: "A birthday wish" })).toHaveValue("Keep this lovely wish.");
+  await expect(page.getByRole("button", { name: "RSVP Saved" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Send My RSVP" }).click();
+  await expect(page.getByRole("button", { name: "RSVP Saved" })).toBeDisabled();
+  await page.getByRole("button", { name: "Edit my response" }).click();
+  await page.getByLabel("Regretfully Declines").check();
+  await page.getByRole("button", { name: "Send My RSVP" }).click();
+  await expect(page.locator(".wish-wall article")).toHaveCount(1);
+  await expect(page.locator(".wish-attendance")).toHaveText("Unable to attend");
+});
+
+test("a failed response feed shows a retry instead of a misleading empty wall", async ({ page }) => {
+  let fail = true;
+  await page.route("**/api/rsvps", async route => {
+    if (route.request().method() === "GET" && fail) {
+      await route.fulfill({ status: 503, json: { error: "Unavailable" } });
+    } else await route.fallback();
+  });
+  await openInvitation(page);
+  await expect(page.locator(".wish-status")).toContainText("Responses could not be loaded");
+  await expect(page.locator(".empty-wish")).toHaveCount(0);
+  fail = false;
+  await page.getByRole("button", { name: "Try again", exact: true }).click();
+  await expect(page.locator(".empty-wish")).toBeVisible();
 });
 
 test("countdown uses UTC+7, clamps after event, and event links are correct", async ({ page }) => {
@@ -130,7 +193,7 @@ test("centered 480px desktop invitation and 320px small screens", async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("reduced motion, malformed storage, and insecure-context ID fallback", async ({ page }) => {
+test("reduced motion and missing client UUID do not prevent a shared RSVP", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => {
     localStorage.setItem("aletta-rsvp-v1", "broken JSON");
@@ -141,8 +204,8 @@ test("reduced motion, malformed storage, and insecure-context ID fallback", asyn
   await page.getByRole("textbox", { name: "A birthday wish" }).fill("A beautiful new chapter awaits!");
   await page.getByRole("button", { name: "Send My RSVP" }).click();
   await expect(page.locator(".wish-wall")).toContainText("A beautiful new chapter awaits!");
-  const records = await page.evaluate(() => JSON.parse(localStorage.getItem("aletta-rsvp-v1") || "[]"));
-  expect(records[0].id).toMatch(/^rsvp-/);
+  const { records } = await page.evaluate(async () => (await fetch("/api/rsvps")).json());
+  expect(records[0].name).toBe("Laura");
 });
 
 test("ribbon opens the invitation and keyboard flips the personal keepsake", async ({ page }) => {

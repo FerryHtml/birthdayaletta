@@ -207,6 +207,12 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .wishes-section { padding-top: 20px; padding-bottom: 60px; background-image: radial-gradient(#c89fae35 .8px, transparent .8px); background-size: 11px 11px; }
 .wishes-bow { width: 65px; margin: 0 auto 5px; }
 .wish-wall { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 36px; }
+.rsvp-totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; color: var(--sage-ink); font-size: .875rem; line-height: 1.7; }
+.rsvp-totals strong { font-size: 1.125rem; }
+.wish-status { margin: 20px auto; color: var(--muted); font-size: .875rem; line-height: 1.8; }
+.wish-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; color: #9c6d49; }
+.wish-attendance { display: inline-block; padding: 5px 9px; border: 1px solid var(--sage-border); border-radius: 5px; background: var(--sage-soft); color: var(--sage-ink); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.wish-attendance.declines { border-color: #dfc989; background: var(--lemon-soft); color: var(--gold-ink); }
 .wish-note { position: relative; text-align: left; background: #fbedc4; padding: 26px 24px 21px; box-shadow: 2px 5px 8px #6f3d4d10; border: 1px solid #dfc9a040; transform: rotate(-1deg); }
 .wish-note>svg { color: #9c6d49; margin-bottom: 13px; }
 .wish-note p { font-size: .9375rem; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
