@@ -8,7 +8,7 @@ const sans = Quicksand({ subsets: ["latin"], weight: ["400", "500", "600", "700"
 
 export const metadata: Metadata = {
   title: "A Sweet Little Invitation · Aletta's Seventeen",
-  description: "You're invited to Aletta Freola Taglia's Sweet Seventeen. December 18, 2026 at Djati Seruni Cafe. An evening of pastel dreams and sweet memories.",
+  description: "You're invited to Aletta's Sweet Seventeen. December 18, 2026 at Djati Seruni Cafe. An evening of pastel dreams and sweet memories.",
   openGraph: { title: "You're invited · Aletta's Sweet Seventeen", description: "December 18, 2026 · Djati Seruni Cafe · Pastel colors only", locale: "en_US", type: "website" },
   robots: { index: false, follow: false },
   icons: { icon: "/icon.svg" },

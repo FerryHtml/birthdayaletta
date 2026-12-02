@@ -99,7 +99,6 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .hero-title { position: relative; margin: 18px auto 20px; }
 .hero-firstname { font-size: 5.8rem; line-height: 1; color: #bf506f; display: block; margin-bottom: -8px; }
 .hero-title h1 { font-size: 1.65rem; line-height: 1.2; letter-spacing: -.01em; }
-.hero-lastname { display: block; }
 .hero-title h1>.hero-birthday { font-size: 1.15rem; font-family: var(--font-quicksand), sans-serif; text-transform: uppercase; font-weight: 600; letter-spacing: .22em; display: inline-block; margin-top: 14px; }
 .seventeen { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-family: var(--font-serif), serif; font-weight: 500; font-size: 10.5rem; line-height: 1.1; color: #b4486b; letter-spacing: -.08em; padding-right: 8px; text-shadow: 2px 2px 0 #fff8f2; }
 .portrait-script { position: absolute; bottom: 28px; left: 0; right: 0; font-size: 2.2rem; color: #93536b; transform: rotate(-5deg); }
