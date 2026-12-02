@@ -30,7 +30,7 @@ export function BirthdayKeepsake({ guest }: { guest: string }) {
             <span className="keepsake-inset stripes"><Sparkle className="keepsake-star one"/><Sparkle className="keepsake-star two"/><span className="seventeen">17</span><span className="portrait-script script">oh, how sweet</span><span className="portrait-hearts">♡ &nbsp; ♡ &nbsp; ♡</span></span>
             <span className="portrait-sticker">a new chapter<br/>of little wonders</span>
           </span>
-          <span className="keepsake-face keepsake-back" aria-hidden={!flipped}><Heart size={20}/><span className="keepsake-dear">Dear, <span className="guest-name">{guest}</span></span><span className="script">A little note for you</span><span className="keepsake-note">Seventeen is sweeter with lovely people like you. Let&apos;s make a memory together.</span><span className="keepsake-signature script">With love, Aletta</span></span>
+          <span className="keepsake-face keepsake-back" aria-hidden={!flipped}><Heart size={20}/><span className="keepsake-dear">Dear, <span className="guest-name">{guest}</span></span><span className="script">A little note for you</span><span className="keepsake-note">Seventeen is sweeter with lovely people like you. Let&apos;s make a memory together.</span><span className="keepsake-signature script">With love, Alleta</span></span>
         </motion.span>
       </button>
     </motion.div>

@@ -1,4 +1,4 @@
-# Aletta's Sweet Seventeen
+# Alleta's Sweet Seventeen
 
 A mobile-first, English-language birthday invitation built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and lucide-react.
 

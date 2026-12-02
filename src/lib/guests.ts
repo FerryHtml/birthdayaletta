@@ -13,6 +13,6 @@ export function guestLink(origin: string, name: string) {
 }
 
 export function whatsappLink(origin: string, name: string) {
-  const message = `Dear ${name},\n\nYou're cordially invited to Aletta Freola Taglia's Sweet Seventeen!\n\nFriday, December 18, 2026\n5:00 PM – 8:00 PM WIB\nDjati Seruni Cafe\nDress code: pastel colors only. Strictly no dark colors.\n\nOpen your personal invitation and RSVP here:\n${guestLink(origin, name)}\n\nLet's make sweet memories together. See you there!`;
+  const message = `Dear ${name},\n\nYou're cordially invited to Alleta Freola Taglia's Sweet Seventeen!\n\nFriday, December 18, 2026\n5:00 PM – 8:00 PM WIB\nDjati Seruni Cafe\nDress code: pastel colors only. Strictly no dark colors.\n\nOpen your personal invitation and RSVP here:\n${guestLink(origin, name)}\n\nLet's make sweet memories together. See you there!`;
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }

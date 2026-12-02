@@ -49,7 +49,7 @@ export function RsvpSection({ guest }: { guest: string }) {
       <p className="eyebrow">Save a little space for me</p><h2>Will you <span className="script">be there?</span></h2>
       <p className="section-intro">It wouldn&apos;t be the same without you.<br/>Leave your RSVP and a little birthday love.</p>
       <form className="rsvp-form paper-card" onSubmit={submit}>
-        <div className="form-heading"><Heart size={18}/><span>A note to Aletta</span></div>
+        <div className="form-heading"><Heart size={18}/><span>A note to Alleta</span></div>
         <label htmlFor="guest-name">Your name</label>
         <input id="guest-name" name="name" autoComplete="name" placeholder="Your lovely name" value={name} onChange={e => { setName(e.target.value); setSubmitted(false); }} maxLength={100} required disabled={submitted}/>
         <fieldset disabled={submitted}><legend>Will you be joining us?</legend><div className="attendance-options">

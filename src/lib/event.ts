@@ -1,6 +1,6 @@
 export const EVENT = {
-  name: "Aletta Freola Taglia",
-  title: "Aletta Freola Taglia's Sweet Seventeen",
+  name: "Alleta Freola Taglia",
+  title: "Alleta Freola Taglia's Sweet Seventeen",
   start: "2026-12-18T17:00:00+07:00",
   end: "2026-12-18T20:00:00+07:00",
   date: "Friday, December 18, 2026",

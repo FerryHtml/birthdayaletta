@@ -6,8 +6,8 @@ import { Reveal } from "./reveal";
 
 const moments = [
   { title: "Welcome & Opening", detail: "Settle in and let the celebration begin.", icon: Users },
-  { title: "Aletta's Grand Entrance", detail: "A special entrance for the birthday girl.", icon: Sparkles },
-  { title: "Words from the Heart", detail: "A little thank-you from Aletta and her parents.", icon: Mic2 },
+  { title: "Alleta's Grand Entrance", detail: "A special entrance for the birthday girl.", icon: Sparkles },
+  { title: "Words from the Heart", detail: "A little thank-you from Alleta and her parents.", icon: Mic2 },
   { title: "Candles, Wishes & Cake", detail: "A prayer, a birthday wish, and a sweet slice of cake.", icon: Cake },
   { title: "Love from Friends", detail: "Heartfelt words from the people who know her best.", icon: Heart },
   { title: "Games & Giggles", detail: "Guess the song, share a laugh, and join the fun.", icon: Gamepad2 },

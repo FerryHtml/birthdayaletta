@@ -68,12 +68,12 @@ export function Invitation() {
       <CelebrationEffects/>
       <a href="#rsvp" className="skip-link">Skip to RSVP</a>
       <main ref={main} tabIndex={-1} className="invitation-main" id="top">
-        <div className="invitation-topline"><span>ALETTA&apos;S SWEET SEVENTEEN</span><Heart size={12}/><span>18.12.2026</span></div>
+        <div className="invitation-topline"><span>ALLETA&apos;S SWEET SEVENTEEN</span><Heart size={12}/><span>18.12.2026</span></div>
         <section className="hero-section gingham" id="welcome">
           <div className="hero-lace"/>
           <motion.div initial={reduce ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: .25 }} className="hero-content">
             <FloralGarland className="hero-garland"/><p className="eyebrow">You&apos;re Cordially Invited to</p>
-            <div className="hero-title"><h1><span className="hero-firstname">Aletta</span><span className="hero-birthday">Sweet Seventeen</span></h1></div>
+            <div className="hero-title"><h1><span className="hero-firstname">Alleta</span><span className="hero-birthday">Sweet Seventeen</span></h1></div>
             <BirthdayKeepsake guest={guest}/>
             <div className="date-ribbon"><span>DECEMBER</span><strong>18</strong><span>FRIDAY · 2026</span></div>
             <p className="hero-description">Seventeen candles. A thousand dreams.<br/>And you, right here with me.</p>
@@ -89,7 +89,7 @@ export function Invitation() {
             <div className="event-detail"><span className="detail-icon"><Clock3 size={22}/></span><div><span className="eyebrow">The time</span><h3>5:00 PM – 8:00 PM</h3><p>17:00 – 20:00 WIB · UTC+7</p></div></div>
             <div className="event-detail"><span className="detail-icon"><MapPin size={22}/></span><div><span className="eyebrow">The place</span><h3>{EVENT.venue}</h3><p>A lovely place for a lovely evening.</p></div></div>
             <a className="button primary w-full" href={EVENT.maps} target="_blank" rel="noopener noreferrer"><Navigation size={17}/>Open in Google Maps</a>
-            <div className="calendar-actions"><a className="button secondary" href={calendarUrl} target="_blank" rel="noopener noreferrer"><CalendarDays size={16}/>Add to Calendar</a><a className="icon-button" href="/aletta-seventeen.ics" download aria-label="Download calendar event"><Download size={18}/></a></div>
+            <div className="calendar-actions"><a className="button secondary" href={calendarUrl} target="_blank" rel="noopener noreferrer"><CalendarDays size={16}/>Add to Calendar</a><a className="icon-button" href="/aletta-seventeen.ics" download="alleta-seventeen.ics" aria-label="Download calendar event"><Download size={18}/></a></div>
           </div>
           <div className="venue-preview"><div className="map-placeholder" aria-hidden="true"><MapPin size={31}/><span>Djati Seruni Cafe</span><small>A sweet little destination</small></div><iframe title="Map preview of Djati Seruni Cafe" src="https://maps.google.com/maps?cid=14715172688872596174&hl=en&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><a href={EVENT.maps} target="_blank" rel="noopener noreferrer"><MapPin size={15}/><span>Meet me at Djati Seruni Cafe</span></a></div>
         </Reveal>
@@ -97,7 +97,7 @@ export function Invitation() {
         <Reveal className="dress-section section-pad" id="dress-code"><div className="dress-icon"><Shirt size={27}/></div><p className="eyebrow">A little note on what to wear</p><h2>Pretty in <span className="script">pastels.</span></h2><p className="dress-theme">Pastel Colors Only</p><p className="section-intro">Wear your favorite light pastel shade.<br/>Any soft, cheerful color is welcome.</p><div className="swatch-grid">{colors.map(color => <div key={color.name}><span className="color-swatch" style={{ backgroundColor: color.color }}/><span>{color.name}</span></div>)}</div><div className="dress-warning"><span><Shirt size={15}/>Strictly No Dark Colors</span><p>All light pastel shades are welcome, not just pink! Please avoid black, navy, and all other dark colors. Let&apos;s keep the evening bright and cheerful.</p></div><Sparkle className="dress-sparkle"/></Reveal>
         <BirthdayWish/>
         <RsvpSection guest={guest}/>
-        <footer className="invitation-footer stripes"><Bow/><p className="eyebrow">The best memories have you in them</p><h2 className="script">See you, sweet soul.</h2><p>With love and a little sparkle,</p><p className="footer-name">Aletta</p><Divider/><span className="footer-date">DECEMBER 18, 2026 · SWEET SEVENTEEN</span><a className="back-top" href="#top">Back to the sweet beginning</a></footer>
+        <footer className="invitation-footer stripes"><Bow/><p className="eyebrow">The best memories have you in them</p><h2 className="script">See you, sweet soul.</h2><p>With love and a little sparkle,</p><p className="footer-name">Alleta</p><Divider/><span className="footer-date">DECEMBER 18, 2026 · SWEET SEVENTEEN</span><a className="back-top" href="#top">Back to the sweet beginning</a></footer>
       </main>
       <nav className="bottom-nav" aria-label="Invitation navigation">{[{ id: "details", label: "Details", icon: CalendarDays }, { id: "dress-code", label: "Dress Code", icon: Shirt }, { id: "rsvp", label: "RSVP", icon: PartyPopper }, { id: "wishes", label: "Wishes", icon: Heart }].map(({ id, label, icon: Icon }) => <a key={id} href={`#${id}`} className={activeSection === id ? "nav-current" : ""} aria-current={activeSection === id ? "location" : undefined} onClick={() => setActiveSection(id)}><Icon size={18}/><span>{label}</span>{activeSection === id && <motion.span className="nav-bookmark" layoutId="nav-bookmark" transition={{ type: "spring", stiffness: 320, damping: 30 }}/>}</a>)}</nav>
       <button className={`music-button ${playing ? "is-playing" : ""}`} type="button" onClick={toggleMusic} aria-label={playing ? "Mute background music" : "Play background music"} aria-pressed={playing}>{playing ? <Volume2 size={19}/> : <VolumeX size={19}/>}<Music2 size={9} className="music-mini"/></button>

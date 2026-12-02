@@ -137,7 +137,7 @@ test("reduced motion, malformed storage, and insecure-context ID fallback", asyn
     Object.defineProperty(crypto, "randomUUID", { value: undefined });
   });
   await openInvitation(page, "Laura");
-  await expect(page.getByRole("heading", { name: "Aletta Sweet Seventeen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alleta Sweet Seventeen" })).toBeVisible();
   await page.getByRole("textbox", { name: "A birthday wish" }).fill("A beautiful new chapter awaits!");
   await page.getByRole("button", { name: "Send My RSVP" }).click();
   await expect(page.locator(".wish-wall")).toContainText("A beautiful new chapter awaits!");

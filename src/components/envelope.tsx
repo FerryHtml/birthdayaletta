@@ -33,7 +33,7 @@ export function Envelope({ guest, onOpen, onOpening }: { guest: string; onOpen: 
         <Sparkle className="cover-star star-one"/><Sparkle className="cover-star star-two"/>
         <motion.div className="envelope-body" animate={opening && !reduce ? { y: 55, rotate: -3 } : reduce ? {} : { y: [0, -6, 0], rotate: [-1, 1, -1] }} transition={opening ? { duration: .8, delay: .5 } : { duration: 5, repeat: Infinity, ease: "easeInOut" }}>
           <motion.div className="envelope-letter" animate={opening ? { y: -110, rotate: 3 } : {}} transition={{ delay: .35, duration: .8 }}>
-            <span className="eyebrow">A sweet little invitation</span><span className="script">Aletta&apos;s Seventeen</span><Heart size={19}/>
+            <span className="eyebrow">A sweet little invitation</span><span className="script">Alleta&apos;s Seventeen</span><Heart size={19}/>
           </motion.div>
           <div className="envelope-back"/>
           <motion.div className="envelope-flap" animate={opening ? { rotateX: 180, zIndex: 0 } : { rotateX: 0 }} transition={{ duration: .65 }}/>
