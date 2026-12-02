@@ -31,7 +31,7 @@ export const rsvpStore = {
   },
   save(input: Omit<Rsvp, "id" | "createdAt">): { record: Rsvp; persisted: boolean } {
     const id = globalThis.crypto?.randomUUID?.() ?? `rsvp-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const record: Rsvp = { ...input, id, createdAt: new Date().toISOString() };
+    const record: Rsvp = { ...input, guests: input.attendance === "accepts" ? 1 : 0, id, createdAt: new Date().toISOString() };
     let persisted = true;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([record, ...this.list()].slice(0, 200))); }
     catch { persisted = false; }

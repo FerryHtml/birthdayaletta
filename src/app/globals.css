@@ -190,7 +190,7 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .form-heading { display: flex; gap: 8px; align-items: center; padding-bottom: 17px; border-bottom: 1px solid var(--sage-border); margin-bottom: 20px; color: var(--sage-ink); font-family: var(--font-serif), serif; font-size: 1.3rem; }
 .rsvp-form>label, .rsvp-form legend { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 9px; }
 .label-hint { font-weight: 500; font-size: .65rem; color: var(--muted); margin-left: 5px; }
-.rsvp-form>input, .rsvp-form textarea, .select-wrap { width: 100%; background: #fff; border: 1px solid #e5c8d3; border-radius: 5px; margin-bottom: 21px; }
+.rsvp-form>input, .rsvp-form textarea { width: 100%; background: #fff; border: 1px solid #e5c8d3; border-radius: 5px; margin-bottom: 21px; }
 .rsvp-form>input, .rsvp-form textarea { padding: 13px 12px; font-size: 1rem; }
 .rsvp-form input::placeholder, .rsvp-form textarea::placeholder { font-size: .8rem; line-height: 1.8; color: #937681; }
 .rsvp-form fieldset { border: none; padding: 0; margin: 0 0 20px; min-width: 0; }
@@ -199,9 +199,6 @@ h2 .script { font-size: 1.25em; font-weight: 400; letter-spacing: 0; }
 .attendance-options>label.selected { border-color: var(--sage); background: var(--sage-soft); color: var(--sage-ink); }
 .attendance-options input { width: 15px; height: 15px; accent-color: var(--sage-ink); }
 .attendance-options .radio-circle { display: none; }
-.select-wrap { display: flex; align-items: center; padding: 0 12px; gap: 8px; color: #9f687c; }
-.select-wrap select { min-width: 0; flex: 1; background: transparent; border: none; padding: 13px 0; font-size: 1rem; appearance: none; color: var(--plum); }
-.select-wrap>svg:last-child { pointer-events: none; }
 .rsvp-form textarea { resize: vertical; min-height: 115px; margin-bottom: 0; line-height: 1.7; }
 .character-count { display: block; text-align: right; font-size: .65rem; color: var(--muted); margin: 5px 0 18px; }
 .form-status { color: #82616c; font-size: .7rem; line-height: 1.8; text-align: center; margin-top: 16px; }

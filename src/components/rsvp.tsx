@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Check, ChevronDown, Heart, Send, Users } from "lucide-react";
+import { Check, Heart, Send } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { rsvpStore, RSVP_CHANGED, type Rsvp } from "@/lib/rsvp-store";
 import { Reveal } from "./reveal";
@@ -10,7 +10,6 @@ import { celebrate } from "@/lib/celebrate";
 export function RsvpSection({ guest }: { guest: string }) {
   const [name, setName] = useState(guest === "Special Guest" ? "" : guest);
   const [attendance, setAttendance] = useState<"accepts" | "declines">("accepts");
-  const [guests, setGuests] = useState("1");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -36,7 +35,7 @@ export function RsvpSection({ guest }: { guest: string }) {
     if (busy || submitted) return;
     if (!name.trim()) { setStatus("Please enter your name before sending your RSVP."); return; }
     setBusy(true);
-    const { persisted } = rsvpStore.save({ name: name.trim(), attendance, guests: attendance === "accepts" ? Number(guests) : 0, message: message.trim() });
+    const { persisted } = rsvpStore.save({ name: name.trim(), attendance, guests: attendance === "accepts" ? 1 : 0, message: message.trim() });
     setSubmitted(true);
     celebrate();
     setStatus(persisted ? "Your RSVP has been saved on this device. Thank you for being part of the story!" : "Thank you! Your RSVP is shown for this visit. Browser storage is unavailable, so it will disappear when you leave.");
@@ -56,7 +55,6 @@ export function RsvpSection({ guest }: { guest: string }) {
           <label className={attendance === "accepts" ? "selected" : ""}><input type="radio" name="attendance" value="accepts" checked={attendance === "accepts"} onChange={() => setAttendance("accepts")}/><Heart size={16}/><span>Joyfully Accepts</span></label>
           <label className={attendance === "declines" ? "selected" : ""}><input type="radio" name="attendance" value="declines" checked={attendance === "declines"} onChange={() => setAttendance("declines")}/><span className="radio-circle"/><span>Regretfully Declines</span></label>
         </div></fieldset>
-        {attendance === "accepts" && <><label htmlFor="guest-count">Number of guests <span className="label-hint">including you</span></label><div className="select-wrap"><Users size={17}/><select id="guest-count" value={guests} onChange={e => setGuests(e.target.value)} disabled={submitted}>{Array.from({ length: 10 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1} {i === 0 ? "guest — just me!" : "guests"}</option>)}</select><ChevronDown size={16}/></div></>}
         <label htmlFor="birthday-wish">A birthday wish <span className="label-hint">optional</span></label>
         <textarea id="birthday-wish" name="wish" rows={4} value={message} onChange={e => setMessage(e.target.value)} placeholder="A little wish, a favorite memory, or just some love…" maxLength={600} disabled={submitted}/>
         <span className="character-count">{message.length}/600</span>

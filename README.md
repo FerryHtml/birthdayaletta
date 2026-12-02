@@ -24,6 +24,8 @@ The separate `/links` utility contains all 47 guests in seven groups, search and
 
 ## RSVP behavior
 
+Each invitation is for the named guest only, with no additional guests due to limited seating. The RSVP form has no guest-count selector: acceptance always records one attendee and declining records zero.
+
 Responses and birthday wishes are stored in the current browser's `localStorage`; they are **not sent to the host or shared between guests/devices**. Empty storage shows an invitation to write the first note, without fabricated wishes. When storage is unavailable, the current visit still displays submitted wishes and explains that they will not persist. Declined invitations store zero attendees. Up to 200 responses are retained. The wish wall displays only entries with a message.
 
 Music begins only after the guest presses **Open Invitation**, with a floating play/mute button. Reduced-motion preferences are respected. Google Maps and Calendar open in new tabs. The map embed is optional and may be blocked by browser privacy settings; the direct Maps link remains available. Fonts are bundled at build time through `next/font`.

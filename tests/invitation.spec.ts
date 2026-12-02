@@ -42,15 +42,15 @@ test("default guest and safe name rendering", async ({ page }) => {
   expect(await page.locator(".envelope-address script").count()).toBe(0);
 });
 
-test("RSVP acceptance persists and wish survives reload", async ({ page }) => {
+test("RSVP acceptance reserves one seat and wish survives reload", async ({ page }) => {
   await openInvitation(page, "Eugeneo");
-  await page.getByLabel("Number of guests").selectOption("3");
+  await expect(page.getByLabel("Number of guests")).toHaveCount(0);
   await page.getByRole("textbox", { name: "A birthday wish" }).fill("Happy seventeen! May all your dreams bloom.");
   await page.getByRole("button", { name: "Send My RSVP" }).click();
   await expect(page.getByRole("button", { name: "RSVP Saved" })).toBeDisabled();
   await expect(page.locator(".wish-wall")).toContainText("May all your dreams bloom.");
   const records = await page.evaluate(() => JSON.parse(localStorage.getItem("aletta-rsvp-v1") || "[]"));
-  expect(records).toMatchObject([{ name: "Eugeneo", attendance: "accepts", guests: 3 }]);
+  expect(records).toMatchObject([{ name: "Eugeneo", attendance: "accepts", guests: 1 }]);
   await page.reload();
   await page.getByRole("button", { name: "Open Invitation" }).click();
   await expect(page.locator(".wish-wall")).toContainText("May all your dreams bloom.");
